@@ -69,7 +69,7 @@ PushNotification.configure({
   onNotification: function (notification) {
     console.log("LOCAL NOTIFICATION:", notification);
   },
-  requestPermissions: Platform.OS === 'ios',
+  requestPermissions: Platform.OS === 'android',
 });
 
         // Create channel for Android
@@ -105,8 +105,8 @@ PushNotification.configure({
 
     ridesRef.on('child_changed', snapshot => {
       const ride = snapshot.val();
-      if (ride?.status) {
-        showLocalNotification('Ride Update', `Your ride was ${ride.status}`);
+      if (ride?.status === 'Accepted' || ride?.status === 'Rejected') {
+        showLocalNotification('Ride Update', `Your ride to ${ride.destinationLocation} was ${ride.status}`);
       }
     });
 
