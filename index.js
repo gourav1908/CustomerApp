@@ -5,13 +5,14 @@
 import { AppRegistry } from 'react-native';
 import App from './App';
 import { name as appName } from './app.json';
-import { getApp } from '@react-native-firebase/app';
-import { getMessaging, setBackgroundMessageHandler } from '@react-native-firebase/messaging';
 
-const app = getApp();
-const messaging = getMessaging(app);
-setBackgroundMessageHandler(messaging, async remoteMessage => {
+// Initialize Firebase for background message handling
+import messaging from '@react-native-firebase/messaging';
+
+// Handle background messages
+messaging().setBackgroundMessageHandler(async remoteMessage => {
   console.log('Message handled in the background!', remoteMessage);
+  // You can add custom logic here for background message handling
 });
 
 AppRegistry.registerComponent(appName, () => App);
